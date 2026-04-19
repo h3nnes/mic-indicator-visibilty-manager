@@ -14,7 +14,7 @@ import GLib from 'gi://GLib'
  * dbus implementation is possible too, but i'm too lazy for that.
  */
 function getSourceOutputsFromCLI() {
-    let [success, stdout] = GLib.spawn_command_line_sync('pactl list source-outputs');
+    let [success, stdout] = GLib.spawn_command_line_sync('env LANG=C pactl list source-outputs');
     if (!success) {
         throw new Error("Failed to call 'pactl' from cli. Is 'pactl' installed?")
         return [];
